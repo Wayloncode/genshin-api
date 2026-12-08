@@ -3,7 +3,8 @@ ARG PORT=5000
 FROM node:21-alpine AS base
 RUN npm install -g pnpm
 WORKDIR /usr/src/app
-COPY package*.json pnpm-lock.yaml pnpm-workspace.yaml ./RUN pnpm install
+COPY package*.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install
 FROM base AS builder
 COPY tsconfig.json ./
 COPY src ./src
