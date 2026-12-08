@@ -4,7 +4,7 @@ FROM node:21-alpine AS base
 RUN npm install -g pnpm
 WORKDIR /usr/src/app
 COPY package*.json pnpm-lock.yaml ./
-RUN pnpm install
+RUN pnpm install --config.allowBuilds=sharp,es5-ext
 
 FROM base AS builder
 COPY tsconfig.json ./
