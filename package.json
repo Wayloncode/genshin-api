@@ -97,5 +97,11 @@
       "eslint:recommended",
       "prettier"
     ]
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "es5-ext"
+    ]
   }
 }
